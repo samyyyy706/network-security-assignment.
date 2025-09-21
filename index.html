@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Security Assignment</title>
+    <style>
+        /* Basic CSS styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border: 1px solid #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #444;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #555;
+        }
+
+        /* Algorithm selection buttons */
+        .algorithm-selection {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .select-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .select-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Algorithm explanation section */
+        .info-section {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+
+        .example {
+            background-color: #e7e7e7;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        /* Tool section */
+        .tool-section {
+            background-color: white;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid #ccc;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        /* Button styling */
+        .btn {
+            background-color: #008CBA;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #007B9A;
+        }
+
+        .btn-encrypt {
+            background-color: #4CAF50;
+        }
+
+        .btn-decrypt {
+            background-color: #ff9800;
+        }
+
+        .btn-clear {
+            background-color: #f44336;
+        }
+
+        .btn-back {
+            background-color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Result box */
+        .result {
+            background-color: #f0f0f0;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            min-height: 50px;
+            font-family: monospace;
+        }
+
+        /* Page visibility */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <h1>Network Security Assignment - Cipher Tools</h1>
+            
+            <div>
+                <h2>Introduction</h2>
+                <p>This website demonstrates two classical cryptography algorithms:</p>
+                <ul>
+                    <li><strong>Caesar Cipher:</strong> A simple substitution cipher that shifts letters by a fixed number</li>
+                    <li><strong>Vigenère Cipher:</strong> A polyalphabetic cipher that uses a keyword for encryption</li>
+                </ul>
+                <p>Select an algorithm below to learn more about it and try the encryption/decryption tool.</p>
+            </div>
+
+            <div class="algorithm-selection">
+                <h2>Choose Algorithm</h2>
+                <button class="select-btn" onclick="openPage('caesar')">Caesar Cipher</button>
+                <button class="select-btn" onclick="openPage('vigenere')">Vigenère Cipher</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Caesar Cipher Page -->
+    <div id="caesar-page" class="page">
+        <div class="container">
+            <button class="btn btn-back" onclick="goHome()">← Back to Home</button>
+            
+            <h1>Caesar Cipher</h1>
+            
+            <div class="info-section">
+                <h3>How Caesar Cipher Works</h3>
+                <p><strong>Algorithm Explanation:</strong></p>
+                <p>The Caesar cipher shifts each letter in the plaintext by a fixed number of positions in the alphabet. For example, with a shift of 3:</p>
+                <ul>
+                    <li>A becomes D</li>
+                    <li>B becomes E</li>
+                    <li>C becomes F</li>
+                    <li>And so on...</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Example:</strong><br>
+                    Original text: HELLO<br>
+                    Shift: 3<br>
+                    Encrypted: KHOOR
+                </div>
+                
+                <p><strong>Security:</strong> Caesar cipher is not very secure because there are only 25 possible shifts, making it easy to break by trying all possibilities.</p>
+            </div>
+
+            <div class="tool-section">
+                <h3>Caesar Cipher Tool</h3>
+                
+                <div class="form-group">
+                    <label for="caesar-text">Enter text:</label>
+                    <textarea id="caesar-text" placeholder="Type your message here"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="caesar-shift">Shift value (1-25):</label>
+                    <input type="number" id="caesar-shift" min="1" max="25" value="3">
+                </div>
+                
+                <div>
+                    <button class="btn btn-encrypt" onclick="caesarEncrypt()">Encrypt</button>
+                    <button class="btn btn-decrypt" onclick="caesarDecrypt()">Decrypt</button>
+                    <button class="btn btn-clear" onclick="clearCaesar()">Clear</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Result:</label>
+                    <div id="caesar-result" class="result">Result will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vigenère Cipher Page -->
+    <div id="vigenere-page" class="page">
+        <div class="container">
+            <button class="btn btn-back" onclick="goHome()">← Back to Home</button>
+            
+            <h1>Vigenère Cipher</h1>
+            
+            <div class="info-section">
+                <h3>How Vigenère Cipher Works</h3>
+                <p><strong>Algorithm Explanation:</strong></p>
+                <p>The Vigenère cipher uses a keyword to determine how much to shift each letter. The keyword repeats throughout the message.</p>
+                <ul>
+                    <li>Each letter of the keyword gives a different shift value (A=0, B=1, C=2, etc.)</li>
+                    <li>The first letter uses the first keyword letter's shift</li>
+                    <li>The second letter uses the second keyword letter's shift</li>
+                    <li>When the keyword ends, it starts over</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Example:</strong><br>
+                    Original text: HELLO<br>
+                    Keyword: KEY<br>
+                    Keyword pattern: KEYKE<br>
+                    Shifts: K=10, E=4, Y=24, K=10, E=4<br>
+                    Encrypted: RIJVS
+                </div>
+                
+                <p><strong>Security:</strong> More secure than Caesar cipher because it uses multiple different shifts, making frequency analysis harder.</p>
+            </div>
+
+            <div class="tool-section">
+                <h3>Vigenère Cipher Tool</h3>
+                
+                <div class="form-group">
+                    <label for="vigenere-text">Enter text:</label>
+                    <textarea id="vigenere-text" placeholder="Type your message here"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vigenere-key">Keyword (letters only):</label>
+                    <input type="text" id="vigenere-key" placeholder="Enter keyword">
+                </div>
+                
+                <div>
+                    <button class="btn btn-encrypt" onclick="vigenereEncrypt()">Encrypt</button>
+                    <button class="btn btn-decrypt" onclick="vigenereDecrypt()">Decrypt</button>
+                    <button class="btn btn-clear" onclick="clearVigenere()">Clear</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Result:</label>
+                    <div id="vigenere-result" class="result">Result will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript functions for page navigation and cipher tools
+        
+        // Function to open algorithm page
+        function openPage(algorithm) {
+            // Hide all pages
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Show selected page
+            if (algorithm === 'caesar') {
+                document.getElementById('caesar-page').classList.add('active');
+            } else if (algorithm === 'vigenere') {
+                document.getElementById('vigenere-page').classList.add('active');
+            }
+        }
+        
+        // Function to go back to home page
+        function goHome() {
+            // Hide all pages
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Show home page
+            document.getElementById('home-page').classList.add('active');
+        }
+        
+        // Caesar Cipher Functions
+        function caesarEncrypt() {
+            var text = document.getElementById('caesar-text').value;
+            var shift = parseInt(document.getElementById('caesar-shift').value);
+            var result = '';
+            
+            // Check if inputs are valid
+            if (text === '') {
+                document.getElementById('caesar-result').innerHTML = 'Please enter some text!';
+                return;
+            }
+            if (isNaN(shift) || shift < 1 || shift > 25) {
+                document.getElementById('caesar-result').innerHTML = 'Please enter a valid shift (1-25)!';
+                return;
+            }
+            
+            // Encrypt each character
+            for (var i = 0; i < text.length; i++) {
+                var char = text[i];
+                if (char >= 'A' && char <= 'Z') {
+                    // Uppercase letter
+                    result += String.fromCharCode((char.charCodeAt(0) - 65 + shift) % 26 + 65);
+                } else if (char >= 'a' && char <= 'z') {
+                    // Lowercase letter
+                    result += String.fromCharCode((char.charCodeAt(0) - 97 + shift) % 26 + 97);
+                } else {
+                    // Not a letter, keep as is
+                    result += char;
+                }
+            }
+            
+            // Show result and put encrypted text back in text box
+            document.getElementById('caesar-result').innerHTML = 'Encrypted: ' + result;
+            document.getElementById('caesar-text').value = result;
+        }
+        
+        function caesarDecrypt() {
+            var text = document.getElementById('caesar-text').value;
+            var shift = parseInt(document.getElementById('caesar-shift').value);
+            var result = '';
+            
+            // Check if inputs are valid
+            if (text === '') {
+                document.getElementById('caesar-result').innerHTML = 'Please enter some text!';
+                return;
+            }
+            if (isNaN(shift) || shift < 1 || shift > 25) {
+                document.getElementById('caesar-result').innerHTML = 'Please enter a valid shift (1-25)!';
+                return;
+            }
+            
+            // Decrypt each character (shift backwards)
+            for (var i = 0; i < text.length; i++) {
+                var char = text[i];
+                if (char >= 'A' && char <= 'Z') {
+                    // Uppercase letter
+                    result += String.fromCharCode((char.charCodeAt(0) - 65 - shift + 26) % 26 + 65);
+                } else if (char >= 'a' && char <= 'z') {
+                    // Lowercase letter
+                    result += String.fromCharCode((char.charCodeAt(0) - 97 - shift + 26) % 26 + 97);
+                } else {
+                    // Not a letter, keep as is
+                    result += char;
+                }
+            }
+            
+            // Show result and put decrypted text back in text box
+            document.getElementById('caesar-result').innerHTML = 'Decrypted: ' + result;
+            document.getElementById('caesar-text').value = result;
+        }
+        
+        function clearCaesar() {
+            document.getElementById('caesar-text').value = '';
+            document.getElementById('caesar-shift').value = '3';
+            document.getElementById('caesar-result').innerHTML = 'Result will appear here...';
+        }
+        
+        // Vigenère Cipher Functions
+        function vigenereEncrypt() {
+            var text = document.getElementById('vigenere-text').value;
+            var key = document.getElementById('vigenere-key').value.toUpperCase();
+            var result = '';
+            var keyIndex = 0;
+            
+            // Check if inputs are valid
+            if (text === '') {
+                document.getElementById('vigenere-result').innerHTML = 'Please enter some text!';
+                return;
+            }
+            if (key === '' || !/^[A-Z]+$/.test(key)) {
+                document.getElementById('vigenere-result').innerHTML = 'Please enter a valid keyword (letters only)!';
+                return;
+            }
+            
+            // Encrypt each character
+            for (var i = 0; i < text.length; i++) {
+                var char = text[i];
+                if ((char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z')) {
+                    // Get shift value from current key character
+                    var shift = key.charCodeAt(keyIndex % key.length) - 65;
+                    
+                    if (char >= 'A' && char <= 'Z') {
+                        // Uppercase letter
+                        result += String.fromCharCode((char.charCodeAt(0) - 65 + shift) % 26 + 65);
+                    } else {
+                        // Lowercase letter
+                        result += String.fromCharCode((char.charCodeAt(0) - 97 + shift) % 26 + 97);
+                    }
+                    keyIndex++; // Move to next key character
+                } else {
+                    // Not a letter, keep as is
+                    result += char;
+                }
+            }
+            
+            // Show result and put encrypted text back in text box
+            document.getElementById('vigenere-result').innerHTML = 'Encrypted: ' + result;
+            document.getElementById('vigenere-text').value = result;
+        }
+        
+        function vigenereDecrypt() {
+            var text = document.getElementById('vigenere-text').value;
+            var key = document.getElementById('vigenere-key').value.toUpperCase();
+            var result = '';
+            var keyIndex = 0;
+            
+            // Check if inputs are valid
+            if (text === '') {
+                document.getElementById('vigenere-result').innerHTML = 'Please enter some text!';
+                return;
+            }
+            if (key === '' || !/^[A-Z]+$/.test(key)) {
+                document.getElementById('vigenere-result').innerHTML = 'Please enter a valid keyword (letters only)!';
+                return;
+            }
+            
+            // Decrypt each character
+            for (var i = 0; i < text.length; i++) {
+                var char = text[i];
+                if ((char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z')) {
+                    // Get shift value from current key character
+                    var shift = key.charCodeAt(keyIndex % key.length) - 65;
+                    
+                    if (char >= 'A' && char <= 'Z') {
+                        // Uppercase letter
+                        result += String.fromCharCode((char.charCodeAt(0) - 65 - shift + 26) % 26 + 65);
+                    } else {
+                        // Lowercase letter
+                        result += String.fromCharCode((char.charCodeAt(0) - 97 - shift + 26) % 26 + 97);
+                    }
+                    keyIndex++; // Move to next key character
+                } else {
+                    // Not a letter, keep as is
+                    result += char;
+                }
+            }
+            
+            // Show result and put decrypted text back in text box
+            document.getElementById('vigenere-result').innerHTML = 'Decrypted: ' + result;
+            document.getElementById('vigenere-text').value = result;
+        }
+        
+        function clearVigenere() {
+            document.getElementById('vigenere-text').value = '';
+            document.getElementById('vigenere-key').value = '';
+            document.getElementById('vigenere-result').innerHTML = 'Result will appear here...';
+        }
+    </script>
+</body>
+</html>
